@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -21,7 +22,8 @@ import java.util.function.BiConsumer;
 public class UserService {
 
     private final UserRepository userRepository;
-    private RoleService roleService;
+    private final RoleService roleService;
+    private final PasswordEncoder passwordEncoder;
 
     public User getUserById(UUID id) {
 
@@ -31,6 +33,8 @@ public class UserService {
 
     public User create(User user) {
 
+        String hashedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(hashedPassword);
         return userRepository.save(user);
     }
 
