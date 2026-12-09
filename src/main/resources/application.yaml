@@ -8,3 +8,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+
+jwt:
+  key:
+    private: classpath:pkcs8.key
+    public: classpath:public-key.pem

@@ -25,4 +25,5 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         return new User(userByEmail.getEmail(), userByEmail.getPassword(), List.of());
 
     }
-}
+}//lambdy
+
