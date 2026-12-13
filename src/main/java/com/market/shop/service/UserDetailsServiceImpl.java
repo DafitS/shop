@@ -19,11 +19,13 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-        com.market.shop.model.dao.User userByEmail = userRepository.findUserByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-
-        return new User(userByEmail.getEmail(), userByEmail.getPassword(), List.of());
+        return userRepository.findUserByEmail(username)
+                .map(user -> new User(
+                        user.getEmail(),
+                        user.getPassword(),
+                        List.of()
+                )).orElseThrow(() -> new UsernameNotFoundException("user not found"));
 
     }
-}//lambdy
+}
 
