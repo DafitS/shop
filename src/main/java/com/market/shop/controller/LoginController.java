@@ -1,6 +1,7 @@
 package com.market.shop.controller;
 
 
+import com.market.shop.model.dto.TokenResponseDto;
 import com.market.shop.model.dto.login.LoginDto;
 import com.market.shop.service.LoginService;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +17,14 @@ public class LoginController {
 
     private final LoginService loginService;
 
-    @PostMapping
-    public void login(@RequestBody LoginDto loginDto) {
 
-        loginService.login(loginDto.email(), loginDto.password());
+    @PostMapping
+    public TokenResponseDto login(@RequestBody LoginDto loginDto) {
+
+        String loginJwtToken = loginService.login(loginDto.email(), loginDto.password());
+
+        return new TokenResponseDto(loginJwtToken);
+
+
     }
 }
