@@ -10,6 +10,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -27,7 +28,9 @@ public class LoginService {
                 .expiresAt(now.plusSeconds(3600))
                 .issuedAt(now)
                 .issuer("self")
-                .claim("scope", "USER")//dapter do mapy wszytskie emtody wyołane wkłądaja klucz i wartosc do mapy
+                .claim("scope", authenticate.getAuthorities().stream()
+                        .map(grantedAuthority -> grantedAuthority.getAuthority())
+                        .collect(Collectors.joining(" ")))
                 .build();
         return jwtEncoder.encode(JwtEncoderParameters.from(jwtClaimsSet)).getTokenValue();
     }

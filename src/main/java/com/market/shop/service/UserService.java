@@ -33,6 +33,7 @@ public class UserService {
 
     public User create(User user) {
 
+        user.setRoles(Set.of(roleService.getRoleByName("USER")));
         String hashedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(hashedPassword);
         return userRepository.save(user);

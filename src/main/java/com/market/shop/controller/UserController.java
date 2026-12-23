@@ -56,7 +56,7 @@ public class UserController {
         return userMapper.mapUserToUserResponseDto(userService.updateUser(updateUser));
     }
 
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAuthority('SCOPE_ADMIN')")
     @GetMapping
     public Page<UserResponseDto> getPageUsers(@RequestParam int page, @RequestParam int size) {
         Pageable pageable = PageRequest.of(page, size);

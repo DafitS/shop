@@ -1,4 +1,6 @@
 package com.market.shop.validator.groups;
 
-public interface Create {
+import jakarta.validation.groups.Default;
+
+public interface Create extends Default {
 }

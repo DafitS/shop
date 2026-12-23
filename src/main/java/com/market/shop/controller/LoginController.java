@@ -25,6 +25,5 @@ public class LoginController {
 
         return new TokenResponseDto(loginJwtToken);
 
-
     }
 }

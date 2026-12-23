@@ -19,6 +19,7 @@ public interface UserMapStruct {
 
     @Mapping(source = "user.roles", target = "roles", qualifiedByName = "mapRoleToString")
     UserResponseDto mapUserToUserResponseDto(User user);
+    @Mapping(target = "active", constant = "false")
     User mapCreateUserDtoToUser(UserCreateDto userCreateDto);
     User mapUpdateUserDtoToUser(UserUpdateDto userUpdateDto);
 
